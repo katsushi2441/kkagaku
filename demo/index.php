@@ -3,7 +3,7 @@
 $base = is_file(__DIR__ . '/kkagaku_list.php') ? __DIR__ : dirname((string)$_SERVER['SCRIPT_FILENAME']);   // 手元の試験ではリンクで置くので、開いた場所の表を読む
 require $base . '/kkagaku_list.php'; require $base . '/kkagaku_seido.php';
 $url = 'https://proto.exbridge.jp/kkagaku/';
-$kapp = '';   // kappstore の商品ID
+$kapp = 'ed5566c3e6973f3f';   // kappstore の商品ID
 $title = '化学物質管理者の台帳システム｜SDS管理・化学物質リスクアセスメントの記録（Kurage 化学物質管理台帳）';
 $desc = '化学物質管理者の事務の台帳システムのデモです。化学品と SDS の PDF を台帳にし、成分の CAS 番号・名称が労働安全衛生法のラベル表示・SDS 交付等の義務対象物質（リスクアセスメント対象物）の一覧に載っているかを照合。リスクアセスメントの記録と印刷、見直し日・措置の期限・古い SDS の一覧、化学物質管理者・保護具着用管理責任者の選任の記録まで。';
 $share = '【Kurage 化学物質管理台帳】化学物質管理者の事務の台帳。SDS の管理、法令の一覧（リスクアセスメント対象物）との照合、リスクアセスメントの記録と期限、選任の記録をひとつに。';

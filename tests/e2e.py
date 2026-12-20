@@ -5,7 +5,7 @@
 普通の置き場（tests/serve_local.sh 18401・合言葉 localtest・AI の窓口の合言葉 testtoken123）も --plain で:
   ログイン → 厚生労働省の Excel を取り込む → CAS で照合 → AI の窓口（?api=mcp）を合言葉あり・なしで
   /usr/bin/python3 tests/e2e.py [デモの URL] [--plain 普通の URL]
-公開したデモにも使える: /usr/bin/python3 tests/e2e.py https://proto.exbridge.jp/kkagaku/kkagaku.php
+公開したデモにも使える: /usr/bin/python3 tests/e2e.py https://proto.exbridge.jp/kkagaku/kkagaku.php --ai（--ai で AI の下書きも試す）
 撮影は outputs/shots/e2e_*.png。
 """
 import json
@@ -18,6 +18,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 argv = sys.argv[1:]
+AI = "--ai" in argv   # AI の下書きも試す（デモの AI につながっているとき）
+argv = [a for a in argv if a != "--ai"]
 PLAIN = None
 if "--plain" in argv:
     i = argv.index("--plain"); PLAIN = argv[i + 1]; del argv[i:i + 2]
@@ -90,6 +92,18 @@ with sync_playwright() as p:
     check("選任の記録がない事業場が出る", "選任の記録がない" in body, True)
     check("足もとに「目安…最終判断は化学物質管理者」", "最終判断は化学物質管理者" in body, True)
     page.screenshot(path=str(SHOTS / "e2e_home.png"), full_page=True)
+
+    if AI:
+        print("■ AI の下書き（SDS を貼る）")
+        page.goto(URL + "?p=product_edit")
+        open_details(page)
+        page.fill("textarea[name=sds_text]", SDS)
+        page.click("button[name=act][value=ai]")
+        page.wait_for_load_state(timeout=180000)
+        check("AI：製品名", page.locator("input[name=name]").input_value(), "試験用洗浄剤Ｚ（e2e）")
+        cas = page.locator("input[name='c_cas[]']").evaluate_all("els => els.map(e => e.value)")
+        check("AI：ジクロロメタンの CAS が入る", "75-09-2" in cas, True)
+        page.screenshot(path=str(SHOTS / "e2e_ai.png"), full_page=True)
 
     print("■ 製品を足す（SDS の文から読み取り・PDF を添付）")
     page.goto(URL + "?p=product_edit")
