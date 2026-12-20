@@ -482,7 +482,7 @@ function kk_due_sds(): array
     foreach (kk_all('SELECT p.*, s.name sname FROM products p LEFT JOIN sites s ON s.id = p.site_id ORDER BY p.name') as $p) {
         $d = (string)($p['sds_revised'] ?: $p['sds_issued']);
         if ($d !== '' && $d <= $lim) $old[] = $p + array('base' => $d, 'years' => round(kk_days($d, kk_today()) / 365.25, 1));
-        elseif ($d === '' || !$p['sds_name']) $none[] = $p + array('why' => $d === '' ? ($p['sds_name'] ? 'SDS の日付が無い' : 'SDS の PDF と日付が無い') : 'SDS の PDF が無い');
+        if ($d === '' || !$p['sds_name']) $none[] = $p + array('why' => $d === '' ? ($p['sds_name'] ? 'SDS の日付が無い' : 'SDS の PDF と日付が無い') : 'SDS の PDF が無い');
     }
     return array($old, $none);
 }
