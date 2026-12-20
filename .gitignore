@@ -1,0 +1,5 @@
+outputs/
+*.sqlite
+kkagaku_data/
+public/kkagaku_config.php
+__pycache__/

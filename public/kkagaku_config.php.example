@@ -1,0 +1,16 @@
+<?php
+/** Kurage 化学物質管理台帳 の設定。このファイルを kkagaku_config.php という名前で、kkagaku.php と同じ場所に置く。 */
+define('KK_ORG_NAME', '株式会社サンプル');               // 画面と印刷に出す会社の名前
+define('KK_PASS', 'ここを長い合言葉に変える');           // 入る合言葉（空のままでは入れない）
+define('KK_MAX_MB', 20);                                // SDS の PDF の上限（MB）。php.ini の upload_max_filesize・post_max_size も合わせる
+
+// 「厚生労働省のサイトから取り込む」で取る一覧の Excel（新しい版が出て URL が変わったら直す。docs/03_seido.md）
+// define('KK_MHLW_LIST_URL', 'https://www.mhlw.go.jp/content/11300000/001708896.xlsx');
+
+// SDS の本文から成分の下書きを作る AI（OpenAI 互換の chat/completions）。空なら AI のボタンは出ない（docs/02_ai_mcp.md）
+// 社内の Ollama なら 'http://ollama のサーバー:11434/v1/chat/completions'、モデルは 'gemma3:12b' など
+define('KK_AI_URL', '');
+define('KK_AI_KEY', '');
+define('KK_AI_MODEL', '');
+
+define('KK_API_TOKEN', '');                              // AI（MCP）の窓口の合言葉。空なら窓口は閉じている（docs/02_ai_mcp.md）
